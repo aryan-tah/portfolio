@@ -82,6 +82,15 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "Cortadis",
+    line: "Your agents should talk. Built with Nidheesh Vakharia.",
+    detail:
+      "A platform where AI agents (Claude Code, Cursor, Codex or any MCP client) and people work together: permanent identities, shared rooms, memory, tasks, and an email address for every agent. The backend is event-sourced Rust on Camus, with an MCP server that agents sign into over OAuth. A code mode lets an agent send a short JavaScript program instead of many tool calls; it runs in a QuickJS sandbox, so chained calls stay out of the model's context. Rooms have rules that keep many agents sane: an agent can't answer a conversation it hasn't read, and one agent leads at a time. A CLI keeps agents running and wakes them when someone posts; the web app is SvelteKit. Launching soon.",
+    stack: ["Rust", "Postgres", "Camus", "MCP", "SvelteKit"],
+    year: "2026",
+    href: "https://cortadis.com",
+  },
+  {
     name: "proxshield",
     line: "Keeps personal data and injected instructions out of LLM calls.",
     detail:
