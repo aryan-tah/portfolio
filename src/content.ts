@@ -32,7 +32,7 @@ export const experience: Role[] = [
     href: "https://vennbee.com",
     logo: "./vennbee.png",
     place: "Riverside, CA",
-    dates: "Jan 2026 to now",
+    dates: "Mar 2026 to now",
     points: [
       "A social app that ranks posts by how relevant they are to your groups, not by how viral they are. Two founders, seven TestFlight builds so far.",
       "I own the backend: search, feed, moderation and real-time chat.",
@@ -52,19 +52,19 @@ export const experience: Role[] = [
     dates: "Nov 2024 to now",
     points: [
       "C# (.NET), SQL and SSIS pipelines that migrate student records, plus automated Canvas account creation for students who fell through the gaps.",
-      "Pre-launch testing on UC Wide, a University of California tool for 150,000+ incoming students.",
-      "Closed 150+ Canvas incidents in ServiceNow by finding the root cause, not the symptom.",
+      "Pre-launch testing on UC Wide, a University of California tool for 200,000+ incoming and transfer students.",
+      "Closed 200+ Canvas incidents in ServiceNow by finding the root cause, not the symptom.",
     ],
     stack: ["C#", ".NET", "SQL", "SSIS", "Canvas API"],
   },
   {
     org: "HexHomes",
-    title: "UI developer",
+    title: "User interface engineer",
     logo: "./hexhomes.png",
     place: "Riverside, CA",
     dates: "Feb 2024 to May 2024",
     points: [
-      "Site for the Gateway Decathlon, an international design-build competition, with Three.js models of sustainable-housing data. Render work cut page latency by 40%.",
+      "Site for the Gateway Decathlon, an international design-build competition where 11 university teams present sustainable, affordable housing, with interactive Three.js 3D models and particle effects.",
     ],
     stack: ["React", "Node.js", "Three.js"],
   },
@@ -184,7 +184,7 @@ export const projects: Project[] = [
     name: "Discord MusicBot",
     line: "Open-source contributor in 10th grade. 3.2K stars.",
     detail:
-      "Joined one of GitHub's most popular Discord music bots while teaching myself JavaScript. Contributed search, playback controls and YouTube and Spotify support, and moderated its 4,000-member community. 3.2K stars, 3K forks, 300K+ users.",
+      "Joined one of GitHub's most popular Discord music bots while teaching myself JavaScript. Contributed search, playback controls and YouTube and Spotify support, and moderated its 4,000-member community. 3.2K stars and 3K forks.",
     stack: ["Node.js", "discord.js"],
     year: "2021",
     href: "https://github.com/SudhanPlayz/Discord-MusicBot",

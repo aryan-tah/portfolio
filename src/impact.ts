@@ -32,11 +32,11 @@ const impacts: Impact[] = [
   {
     project: "Discord MusicBot",
     value: "3.2K",
-    line: "GitHub stars on the open-source bot I contributed to in 10th grade, used by 300K+ people.",
+    line: "GitHub stars on the open-source bot I contributed to in 10th grade.",
   },
   {
     project: "UC Wide",
-    value: "150,000",
+    value: "200,000+",
     line: "incoming and transfer students on UC Wide, the University of California system tool I tested before launch.",
   },
   {
