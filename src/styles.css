@@ -2426,3 +2426,7 @@ strong {
   .v-graph-edges line { opacity: 0; }
   .v-graph-table line { opacity: 1; }
 }
+
+/* The kicker links to the project's site when it has one. */
+.impact-kicker .vlink { color: inherit; text-decoration: none; }
+.impact-kicker .vlink:hover { text-decoration: underline; text-underline-offset: 3px; }
