@@ -18,6 +18,13 @@ const impacts: Impact[] = [
     line: "sign-ups in a single day for the social app I co-founded. I own its backend, including Google-style search across nested communities.",
   },
   {
+    project: "Cortadis",
+    logo: "./cortadis.svg",
+    old: "copy & paste",
+    value: "1 room",
+    line: "for Claude Code, Cursor and Codex agents and the people they work with, instead of copying messages between them. Identity, memory, tasks and email on an event-sourced Rust platform I'm building.",
+  },
+  {
     project: "School voting system",
     old: "4 days",
     value: "5 min",
