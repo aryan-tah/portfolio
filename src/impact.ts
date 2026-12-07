@@ -5,6 +5,9 @@
 type Impact = {
   project: string;
   logo?: string;
+  href?: string; // the project's site: the kicker links to it
+  tryIt?: boolean; // while this entry plays, the hero's primary button becomes "Try <project>"
+  buttonLogo?: string; // a version of the logo that reads on the inverted primary button
   old?: string; // struck through
   value: string; // rolls in
   line: string;
@@ -14,12 +17,17 @@ const impacts: Impact[] = [
   {
     project: "Vennbee",
     logo: "./vennbee.png",
+    href: "https://vennbee.com",
+    tryIt: true,
     value: "160+",
     line: "sign-ups in a single day for the social app I co-founded. I own its backend, including Google-style search across nested communities.",
   },
   {
     project: "Cortadis",
     logo: "./cortadis.svg",
+    href: "https://cortadis.com",
+    tryIt: true,
+    buttonLogo: "./cortadis-on-button.svg",
     old: "copy & paste",
     value: "1 room",
     line: "for Claude Code, Cursor and Codex agents and the people they work with, instead of copying messages between them. Identity, memory, tasks and email on an event-sourced Rust platform I'm building.",
@@ -89,6 +97,11 @@ export function mountImpact(root: HTMLElement, reduced: boolean) {
   const lineEl = root.querySelector<HTMLElement>("[data-line]")!;
   const live = root.querySelector<HTMLElement>("[data-live]")!;
   const index = root.querySelector<HTMLOListElement>("[data-index]")!;
+  // The hero's primary button follows the ledger: "Try Cortadis" while Cortadis plays, Vennbee otherwise.
+  const tryBtn = document.querySelector<HTMLAnchorElement>("[data-try]");
+  const tryLogo = tryBtn?.querySelector<HTMLImageElement>("[data-try-logo]");
+  const tryLabel = tryBtn?.querySelector<HTMLElement>("[data-try-label]");
+  const fallback = impacts.find((m) => m.tryIt)!;
 
   index.innerHTML = impacts
     .map(
@@ -122,7 +135,15 @@ export function mountImpact(root: HTMLElement, reduced: boolean) {
 
     stage.classList.remove("in");
     void stage.offsetWidth;
-    kicker.innerHTML = `${m.logo ? `<img class="vlogo" src="${m.logo}" alt="" width="14" height="14" />` : ""}${m.project}`;
+    const mark = `${m.logo ? `<img class="vlogo" src="${m.logo}" alt="" width="14" height="14" />` : ""}${m.project}`;
+    kicker.innerHTML = m.href ? `<a class="vlink" href="${m.href}" rel="noopener">${mark}</a>` : mark;
+    const cta = m.tryIt ? m : fallback;
+    if (tryBtn && tryLogo && tryLabel && tryBtn.dataset.project !== cta.project) {
+      tryBtn.dataset.project = cta.project;
+      tryBtn.href = cta.href!;
+      tryLogo.src = cta.buttonLogo ?? cta.logo!;
+      tryLabel.textContent = `Try ${cta.project}`;
+    }
     oldEl.querySelector("span")!.textContent = m.old ?? "";
     oldEl.toggleAttribute("hidden", !m.old);
     setValue(newEl, m.value, reduced);
